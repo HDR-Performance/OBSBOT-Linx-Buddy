@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OBSBOT Linx Buddy
+Comment=Control the OBSBOT Tiny SE webcam
+Exec=obsbot-linx-buddy
+Icon=obsbot-linx-buddy
+Terminal=false
+Categories=Utility;
+StartupWMClass=obsbot-linx-buddy

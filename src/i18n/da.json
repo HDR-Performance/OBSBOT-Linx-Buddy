@@ -1,0 +1,17 @@
+{
+  "The camera helper returned an unreadable response.": "Kamerahjælperen returnerede et ulæseligt svar.",
+  "Sleeping": "I dvale",
+  "Awake": "Aktiv",
+  "Camera unavailable": "Kamera utilgængeligt",
+  "Refresh": "Opdater",
+  "Power and tracking": "Strøm og sporing",
+  "Wake camera": "Væk kameraet",
+  "Sleep camera": "Sæt kameraet i dvale",
+  "Tracking speed": "Sporingshastighed",
+  "Standard": "Standard",
+  "Sport": "Sport",
+  "Image and position": "Billede og position",
+  "Select a control": "Vælg en indstilling",
+  "Apply": "Anvend",
+  "Communicating with camera…": "Kommunikerer med kameraet…"
+}

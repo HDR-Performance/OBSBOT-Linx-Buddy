@@ -1,0 +1,17 @@
+{
+  "The camera helper returned an unreadable response.": "The camera helper returned an unreadable response.",
+  "Sleeping": "Sleeping",
+  "Awake": "Awake",
+  "Camera unavailable": "Camera unavailable",
+  "Refresh": "Refresh",
+  "Power and tracking": "Power and tracking",
+  "Wake camera": "Wake camera",
+  "Sleep camera": "Sleep camera",
+  "Tracking speed": "Tracking speed",
+  "Standard": "Standard",
+  "Sport": "Sport",
+  "Image and position": "Image and position",
+  "Select a control": "Select a control",
+  "Apply": "Apply",
+  "Communicating with camera…": "Communicating with camera…"
+}

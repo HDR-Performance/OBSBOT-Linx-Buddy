@@ -6,6 +6,8 @@ import re
 import subprocess
 import sys
 
+import tiny_se
+
 CONTROL = re.compile(r"^\s*(\w+)\s+0x[\da-f]+\s+\((int|bool|menu)\)\s*:\s*(.*)$")
 NUMBER = re.compile(r"(min|max|step|value|default)=(-?\d+)")
 MENU = re.compile(r"^\s+(\d+):\s+(.+)$")
@@ -87,6 +89,34 @@ TOOLS = [
         },
     },
 ]
+TOOLS += [
+    {
+        "name": "camera_status",
+        "description": "Read the Tiny SE sleep state and tracking speed.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "annotations": {"readOnlyHint": True},
+    },
+    {
+        "name": "set_camera_sleep",
+        "description": "Put the camera to sleep or wake it. Waking can move the camera.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"sleeping": {"type": "boolean"}},
+            "required": ["sleeping"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "set_tracking_speed",
+        "description": "Set the Tiny SE tracking speed to Standard or Sport.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"speed": {"enum": ["standard", "sport"]}},
+            "required": ["speed"],
+            "additionalProperties": False,
+        },
+    },
+]
 VERSIONS = {"2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"}
 
 
@@ -112,6 +142,12 @@ def dispatch(method, params):
             result = read_controls(camera_path())
         elif name == "set_camera_control" and set(arguments) == {"name", "value"}:
             result = set_control(camera_path(), **arguments)
+        elif name == "camera_status" and not arguments:
+            result = tiny_se.status(camera_path())
+        elif name == "set_camera_sleep" and set(arguments) == {"sleeping"}:
+            result = tiny_se.set_sleep(camera_path(), **arguments)
+        elif name == "set_tracking_speed" and set(arguments) == {"speed"}:
+            result = tiny_se.set_tracking_speed(camera_path(), **arguments)
         else:
             raise ValueError("Unknown tool or invalid arguments")
         return {"content": [{"type": "text", "text": json.dumps(result)}]}

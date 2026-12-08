@@ -1,0 +1,16 @@
+name: Test
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  offscreen:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - name: Install build and test dependencies
+        run: pacman -Syu --noconfirm --needed git cmake python qt6-base qt6-declarative qt6-svg ttf-dejavu
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: bin/test
